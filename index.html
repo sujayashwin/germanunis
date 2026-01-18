@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University Finder - Germany</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      transition: all 0.4s ease;
+    }
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      margin: 0;
+      padding: 40px 20px;
+      text-align: center;
+      color: #333;
+      min-height: 100vh;
+      transition: background-image 1s ease-in-out;
+    }
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 30px;
+      background-color: rgba(255, 255, 255, 0.8);
+      display: inline-block;
+      padding: 10px 25px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+    button {
+      padding: 14px 28px;
+      margin: 10px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    }
+    button:hover {
+      transform: scale(1.04);
+      opacity: 0.92;
+    }
+    .germany { background-color: rgba(63, 81, 181, 0.9); color: white; }
+    .back-btn { background-color: rgba(97, 97, 97, 0.9); color: white; }
+    .list {
+      margin: 25px auto;
+      max-width: 600px;
+    }
+    .item {
+      background: rgba(255, 255, 255, 0.85);
+      margin: 8px auto;
+      padding: 12px 18px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      width: 85%;
+      max-width: 500px;
+      font-size: 1.02em;
+      text-align: center;
+      cursor: default;
+    }
+    .item.uni {
+      border-left: 5px solid #1976d2;
+    }
+    .item.uas {
+      border-left: 5px solid #388e3c;
+    }
+    h3.section-title {
+      background-color: rgba(255, 255, 255, 0.82);
+      display: inline-block;
+      padding: 10px 22px;
+      border-radius: 10px;
+      margin: 20px 0 12px;
+      font-size: 1.5em;
+      font-weight: 600;
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 2em; padding: 8px 20px; }
+      button { padding: 12px 22px; font-size: 1em; }
+      .item { font-size: 1em; padding: 10px 15px; width: 92%; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎓 German University Finder</h1>
+  <div id="mainMenu">
+    <button class="germany" onclick="showStates('germany')">🇩🇪 Germany</button>
+  </div>
+  <div id="stateList" class="list"></div>
+  <div id="universityList" class="list"></div>
+
+  <script>
+    const backgrounds = {
+      default: "linear-gradient(135deg, #e3f2fd, #f3e5f5)",
+      germany: "url('https://wallpaperaccess.com/full/4947371.jpg')",
+      landing: "url('https://images.wallpapersden.com/image/download/germany-cologne-bridge-building-city_am5uZ26UmZqaraWkpJRnZWltrWZoa2o.jpg')"
+    };
+
+    const data = {
+      germany: {
+        "BADEN-WÜRTTEMBERG": {
+          UNI: [
+            "University of Freiburg",
+            "Universität Stuttgart",
+            "University of Tübingen",
+            "Ulm University"
+          ],
+          UAS: [
+            "Aalen University of Applied Sciences",
+            "Esslingen University of Applied Sciences",
+            "Offenburg University of Applied Sciences",
+            "Reutlingen University",
+            "Albstadt-Sigmaringen University",
+            "Ulm University of Applied Sciences"
+          ]
+        },
+        "BAVARIA": {
+          UNI: [
+            "Universität Augsburg",
+            "FAU Erlangen-Nürnberg",
+            "Universität Passau",
+            "Julius-Maximilians-Universität Würzburg"
+          ],
+          UAS: [
+            "OTH Amberg-Weiden",
+            "Hochschule Coburg",
+            "Technische Hochschule Deggendorf",
+            "Technische Hochschule Ingolstadt",
+            "Hochschule Neu-Ulm",
+            "Technische Hochschule Würzburg-Schweinfurt"
+          ]
+        },
+        "BERLIN + BRANDENBURG": {
+          UNI: [
+            "Freie Universität Berlin",
+            "Humboldt-Universität zu Berlin",
+            "Technische Universität Berlin",
+            "BTU Cottbus-Senftenberg",
+            "Universität Potsdam"
+          ],
+          UAS: []
+        },
+        // ... (rest of the data remains the same as previous version)
+        "HAMBURG": {
+          UNI: [
+            "Technische Universität Hamburg",
+            "Universität Hamburg"
+          ],
+          UAS: []
+        },
+        "HESSEN": {
+          UNI: [
+            "Technical University of Darmstadt",
+            "Philipps University of Marburg"
+          ],
+          UAS: [
+            "Frankfurt University of Applied Sciences",
+            "Fulda University of Applied Sciences"
+          ]
+        },
+        "MECKLENBURG VORPOMMERN": {
+          UNI: [
+            "University of Rostock"
+          ],
+          UAS: [
+            "Stralsund University of Applied Sciences"
+          ]
+        },
+        "LOWER SAXONY": {
+          UNI: [
+            "Technical University of Braunschweig",
+            "Clausthal University of Technology",
+            "University of Göttingen",
+            "Leibniz Universität Hannover",
+            "Carl von Ossietzky University of Oldenburg"
+          ],
+          UAS: [
+            "Ostfalia University of Applied Sciences"
+          ]
+        },
+        "NORTH RHINE WESTPHALIA": {
+          UNI: [
+            "Ruhr University Bochum",
+            "Heinrich Heine University Düsseldorf",
+            "University of Duisburg-Essen",
+            "WWU Münster",
+            "University of Wuppertal"
+          ],
+          UAS: [
+            "FH Aachen",
+            "Fachhochschule Bielefeld",
+            "Technische Hochschule Köln",
+            "Hochschule Bonn-Rhein-Sieg"
+          ]
+        },
+        "RHINELAND-PALATINATE + SAARLAND": {
+          UNI: [
+            "Technische Universität Kaiserslautern",
+            "Universität Koblenz-Landau",
+            "Saarland University"
+          ],
+          UAS: [
+            "Bingen Technical University of Applied Sciences",
+            "Kaiserslautern University of Applied Sciences",
+            "Hochschule Trier"
+          ]
+        },
+        "THURINGEN - SAXONY - SAXONY ANHALT": {
+          UNI: [],
+          UAS: [
+            "Hochschule Schmalkalden",
+            "Westsächsische Hochschule Zwickau"
+          ]
+        }
+      }
+    };
+
+    function showStates(country) {
+      document.body.style.backgroundImage = backgrounds[country] || backgrounds.default;
+      const mainMenu = document.getElementById("mainMenu");
+      const stateList = document.getElementById("stateList");
+      const universityList = document.getElementById("universityList");
+      mainMenu.style.display = "none";
+      stateList.innerHTML = "";
+      universityList.innerHTML = "";
+
+      const backBtn = document.createElement("button");
+      backBtn.textContent = "⬅ Back to Menu";
+      backBtn.className = "back-btn";
+      backBtn.onclick = () => {
+        document.body.style.backgroundImage = backgrounds.landing;  // back to landing image
+        mainMenu.style.display = "block";
+        stateList.innerHTML = "";
+        universityList.innerHTML = "";
+      };
+      stateList.appendChild(backBtn);
+
+      Object.keys(data[country]).forEach(state => {
+        const div = document.createElement("div");
+        div.textContent = state;
+        div.className = "item";
+        div.style.cursor = "pointer";
+        div.onclick = () => showUniversities(country, state);
+        stateList.appendChild(div);
+      });
+    }
+
+    function showUniversities(country, state) {
+      document.body.style.backgroundImage = backgrounds.germany;  // keep Germany image while viewing unis
+      const universityList = document.getElementById("universityList");
+      universityList.innerHTML = `<h3 class="section-title">Universities in ${state}</h3>`;
+
+      const unis = data[country][state].UNI;
+      const uas = data[country][state].UAS;
+
+      if (unis.length > 0) {
+        const uniTitle = document.createElement("h3");
+        uniTitle.textContent = "Universitäten (UNI)";
+        uniTitle.className = "section-title";
+        universityList.appendChild(uniTitle);
+
+        unis.forEach(uni => {
+          const div = document.createElement("div");
+          div.textContent = uni;
+          div.className = "item uni";
+          universityList.appendChild(div);
+        });
+      }
+
+      if (uas.length > 0) {
+        const uasTitle = document.createElement("h3");
+        uasTitle.textContent = "Hochschulen / Universities of Applied Sciences (UAS)";
+        uasTitle.className = "section-title";
+        universityList.appendChild(uasTitle);
+
+        uas.forEach(u => {
+          const div = document.createElement("div");
+          div.textContent = u;
+          div.className = "item uas";
+          universityList.appendChild(div);
+        });
+      }
+
+      if (unis.length === 0 && uas.length === 0) {
+        universityList.innerHTML += "<p style='margin-top:20px; color:#555;'>No universities listed yet.</p>";
+      }
+    }
+
+    // Set landing background on load
+    document.body.style.backgroundImage = backgrounds.landing;
+  </script>
+</body>
+</html>
